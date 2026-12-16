@@ -4,6 +4,7 @@
   "private": true,
   "description": "Editor de clips de video de cinco segundos",
   "author": "VideoGet",
+  "license": "MIT",
   "main": "src/main.cjs",
   "scripts": {
     "start": "electron .",
@@ -19,7 +20,10 @@
     "appId": "uy.videoget.desktop",
     "productName": "VideoGet",
     "files": ["src/**", "package.json"],
-    "extraResources": [{ "from": "resources/win-x64", "to": "bin" }],
+    "extraResources": [
+      { "from": "resources/win-x64", "to": "bin" },
+      { "from": "LICENSE", "to": "LICENSE.txt" }
+    ],
     "win": {
       "signAndEditExecutable": false,
       "target": "portable",

@@ -31,3 +31,7 @@ npm start
 `npm test` comprueba la validación de enlaces y el cálculo de tiempos. Cuando FFmpeg y FFprobe están disponibles en el PATH o en `VIDEOGET_TEST_BIN_DIR` también comprueba un recorte real, su duración y sus pistas.
 
 El flujo de descarga y empaquetado toma como referencia [SoundGet de Tincho](https://github.com/tincho15/SoundGet). VideoGet es un proyecto separado.
+
+## Licencia
+
+El código de VideoGet se distribuye bajo la [licencia MIT](LICENSE). Los componentes de terceros conservan sus licencias. El paquete incluye la licencia de VideoGet en `resources/LICENSE.txt` y los avisos de las herramientas de video en `resources/bin/third-party.txt`.
