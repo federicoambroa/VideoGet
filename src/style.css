@@ -35,8 +35,12 @@ progress { width: 100%; height: 5px; accent-color: var(--accent); display: block
 .section-header { margin-bottom: 12px; }
 .section-header h2 { font-size: 19px; }
 .section-header span { color: var(--accent); font-variant-numeric: tabular-nums; font-size: 13px; }
-.player { overflow: hidden; height: clamp(180px, 37vh, 390px); border: 1px solid #282a3c; border-radius: 9px; background: #0d0e14; display: grid; place-items: center; }
+.player { position: relative; overflow: hidden; height: clamp(180px, 37vh, 390px); border: 1px solid #282a3c; border-radius: 9px; background: #0d0e14; display: grid; place-items: center; }
 video { width: 100%; height: 100%; object-fit: contain; }
+.video-toggle { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: transparent; color: #f0f1f6; }
+.video-toggle:focus-visible { outline-offset: -4px; }
+.video-toggle span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgb(13 14 20 / 78%); font-size: 20px; }
+.video-toggle.playing:not(:hover):not(:focus-visible) span { opacity: 0; }
 .empty { color: var(--muted); text-align: center; }
 .empty-mark { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #414556; border-radius: 50%; color: var(--accent); font-size: 30px; margin: 0 auto 11px; }
 .clip-info { min-height: 21px; margin: 12px 0 4px; }

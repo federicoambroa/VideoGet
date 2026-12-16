@@ -4,6 +4,8 @@ const download = document.querySelector('#download');
 const cancel = document.querySelector('#cancel');
 const progress = document.querySelector('#progress');
 const video = document.querySelector('#video');
+const videoToggle = document.querySelector('#video-toggle');
+const videoToggleIcon = videoToggle.querySelector('span');
 const empty = document.querySelector('#empty');
 const title = document.querySelector('#video-title');
 const range = document.querySelector('#range');
@@ -24,7 +26,7 @@ const errorDetail = document.querySelector('#error-detail');
 let clip;
 let start = 0;
 let busy = false;
-let previewing = false;
+let playbackMode = null;
 let frame;
 let playbackRequest = 0;
 let audioGraph;
@@ -57,7 +59,7 @@ function controls() {
   link.disabled = busy;
   const locked = busy || !clip || video.readyState < 1 || !!video.error;
   range.disabled = startField.disabled = locked || maxStart() <= 0;
-  play.disabled = exportButton.disabled = locked;
+  play.disabled = exportButton.disabled = videoToggle.disabled = locked;
   volume.disabled = saturate.disabled = locked;
 }
 
@@ -96,18 +98,26 @@ async function prepareAudio() {
   await audioGraph.context.resume();
 }
 
-function stopPreview() {
+function updatePlaybackButtons() {
+  const playing = playbackMode !== null;
+  videoToggle.setAttribute('aria-label', playing ? 'Pausar video' : 'Reproducir video');
+  videoToggle.classList.toggle('playing', playing);
+  videoToggleIcon.textContent = playing ? '❚❚' : '▶';
+  play.textContent = playbackMode === 'clip' ? '■   Detener' : '▶   Reproducir recorte';
+}
+
+function pausePlayback() {
   playbackRequest++;
-  previewing = false;
+  playbackMode = null;
   if (frame != null) video.cancelVideoFrameCallback(frame);
   frame = null;
   video.pause();
-  play.textContent = '▶   Reproducir recorte';
+  updatePlaybackButtons();
 }
 
 function setStart(value) {
   if (!clip || !Number.isFinite(value)) return;
-  stopPreview();
+  if (playbackMode === 'clip') pausePlayback();
   start = Math.max(0, Math.min(maxStart(), value));
   range.value = String(start);
   range.setAttribute('aria-valuetext', timecode(start));
@@ -123,7 +133,7 @@ function setStart(value) {
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (busy) return;
-  stopPreview();
+  pausePlayback();
   busy = true;
   progress.hidden = cancel.hidden = false;
   progress.removeAttribute('value');
@@ -141,7 +151,7 @@ form.addEventListener('submit', async (event) => {
     title.title = clip.title;
     empty.hidden = true;
     video.src = clip.url;
-    video.hidden = title.hidden = false;
+    video.hidden = videoToggle.hidden = title.hidden = false;
     total.textContent = timecode(clip.duration);
     durationLabel.textContent = clipLength().toLocaleString('es-UY', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' s';
     range.max = startField.max = String(maxStart());
@@ -184,32 +194,32 @@ volume.addEventListener('input', updateAudio);
 saturate.addEventListener('change', updateAudio);
 video.addEventListener('loadedmetadata', controls);
 video.addEventListener('error', () => {
+  pausePlayback();
   controls();
   if (clip) announce('No se pudo reproducir la vista previa.', '', true);
 });
 video.addEventListener('ended', () => {
-  stopPreview();
-  video.currentTime = start;
+  const wasClip = playbackMode === 'clip';
+  pausePlayback();
+  if (wasClip) video.currentTime = start;
 });
-play.addEventListener('click', async () => {
-  if (previewing) {
-    stopPreview();
-    video.currentTime = start;
-    return;
-  }
-  const request = ++playbackRequest;
-  previewing = true;
-  play.textContent = '■   Detener';
+
+async function startPlayback(mode) {
+  pausePlayback();
+  const request = playbackRequest;
+  playbackMode = mode;
+  updatePlaybackButtons();
   try {
     await prepareAudio();
     if (request !== playbackRequest) return;
-    video.currentTime = start;
+    if (mode === 'clip') video.currentTime = start;
     await video.play();
-    if (request !== playbackRequest) return;
+    if (request !== playbackRequest || mode === 'video') return;
     const end = start + clipLength();
     const check = (_now, metadata) => {
+      if (request !== playbackRequest) return;
       if (metadata.mediaTime >= end || video.currentTime >= end) {
-        stopPreview();
+        pausePlayback();
         video.currentTime = start;
       } else {
         frame = video.requestVideoFrameCallback(check);
@@ -218,13 +228,26 @@ play.addEventListener('click', async () => {
     frame = video.requestVideoFrameCallback(check);
   } catch {
     if (request !== playbackRequest) return;
-    stopPreview();
-    announce('No se pudo reproducir el recorte.', '', true);
+    pausePlayback();
+    announce(mode === 'clip' ? 'No se pudo reproducir el recorte.' : 'No se pudo reproducir el video.', '', true);
+  }
+}
+
+videoToggle.addEventListener('click', () => {
+  if (playbackMode) pausePlayback();
+  else void startPlayback('video');
+});
+play.addEventListener('click', () => {
+  if (playbackMode === 'clip') {
+    pausePlayback();
+    video.currentTime = start;
+  } else {
+    void startPlayback('clip');
   }
 });
 exportButton.addEventListener('click', async () => {
   if (busy || !clip) return;
-  stopPreview();
+  pausePlayback();
   busy = true;
   controls();
   announce('Eligiendo dónde guardar el MP4…');

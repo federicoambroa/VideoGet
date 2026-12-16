@@ -4,7 +4,7 @@ App de escritorio para descargar videos públicos de TikTok, Instagram, YouTube 
 
 ## Uso en Windows
 
-Abrí el ejecutable portable `VideoGet-Windows-x64.exe`, pegá el enlace directo del video y elegí **Descargar**. Mové el inicio con el control de la línea de tiempo o escribilo en segundos. Podés bajar o subir el volumen entre 0 % y 400 % y activar **Saturar audio** para agregar distorsión suave. **Reproducir recorte** te deja revisar la selección y el audio ajustado. **Exportar MP4** abre el diálogo para guardar el archivo.
+Abrí el ejecutable portable, pegá el enlace directo del video y elegí **Descargar**. Hacé clic sobre el video para reproducirlo y volvé a hacer clic para pausarlo. Mové el inicio con el control de la línea de tiempo o escribilo en segundos. Podés bajar o subir el volumen entre 0 % y 400 % y activar **Saturar audio** para agregar distorsión suave. **Reproducir recorte** te deja revisar solo la selección con el audio ajustado. **Exportar MP4** abre el diálogo para guardar el archivo.
 
 La selección dura cinco segundos. Cuando el original dura menos, se guarda entero. El MP4 lleva video H.264 y audio AAC. Los enlaces privados, los que requieren iniciar sesión y los videos sin audio pueden dar error. VideoGet guarda la vista previa en su carpeta de trabajo y limpia los archivos temporales al volver a iniciar. Usá enlaces de contenido que tengas permiso para descargar.
 
@@ -17,7 +17,7 @@ npm ci
 npm run build:win
 ```
 
-El resultado queda en `dist/VideoGet-Windows-x64.exe`. Es un ejecutable portable y sin firma que incorpora Electron, yt-dlp, FFmpeg, FFprobe y Deno. Quien lo usa solo necesita el archivo y conexión a internet para las descargas. Windows puede mostrar una advertencia de SmartScreen por la falta de firma.
+El resultado queda en `dist/VideoGet-<versión>-Windows-x64.exe`. Es un ejecutable portable y sin firma que incorpora Electron, yt-dlp, FFmpeg, FFprobe y Deno. Quien lo usa solo necesita el archivo y conexión a internet para las descargas. Windows puede mostrar una advertencia de SmartScreen por la falta de firma.
 
 Para abrir la app en desarrollo en Windows:
 
