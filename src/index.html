@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src videoget:">
+  <title>VideoGet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="workspace">
+    <header class="brand">
+      <span class="brand-mark" aria-hidden="true">▶</span>
+      <h1>VideoGet</h1>
+    </header>
+
+    <section aria-labelledby="download-heading">
+      <form id="download-form">
+        <label id="download-heading" for="link">Enlace del video</label>
+        <div class="link-row">
+          <input id="link" type="url" placeholder="https://…" required spellcheck="false" autocomplete="off">
+          <button id="download" type="submit">Descargar</button>
+          <button id="cancel" type="button" class="secondary" hidden>Cancelar</button>
+        </div>
+        <p class="platforms">TikTok · Instagram · YouTube · X / Twitter</p>
+      </form>
+      <progress id="progress" max="100" aria-label="Progreso de descarga" hidden></progress>
+    </section>
+
+    <section class="editor" aria-labelledby="clip-heading">
+      <div class="section-header">
+        <h2 id="clip-heading">Recorte</h2>
+        <span id="duration-label">5,00 s</span>
+      </div>
+      <div class="player">
+        <video id="video" preload="auto" crossorigin="anonymous" playsinline hidden></video>
+        <div class="empty" id="empty">
+          <span class="empty-mark" aria-hidden="true">▷</span>
+          <p>El video descargado aparece acá.</p>
+        </div>
+      </div>
+      <div class="clip-info">
+        <h3 id="video-title" hidden></h3>
+        <p id="timecodes">00:00,00 → 00:05,00</p>
+      </div>
+      <div id="timeline" class="timeline">
+        <div class="track"><div id="selection"></div></div>
+        <input id="range" type="range" min="0" max="0" step="any" value="0" aria-label="Mover el inicio del recorte" disabled>
+      </div>
+      <div class="scale">
+        <span>00:00,00</span>
+        <span id="total">00:00,00</span>
+      </div>
+      <div class="audio-controls">
+        <label for="volume">Volumen <output id="volume-label" for="volume">100 %</output></label>
+        <input id="volume" type="range" min="0" max="400" step="1" value="100" disabled>
+        <label class="saturation"><input id="saturate" type="checkbox" disabled> Saturar audio</label>
+      </div>
+      <div class="actions">
+        <div class="preview-actions">
+          <button id="play" type="button" class="secondary" disabled>▶ &nbsp; Reproducir recorte</button>
+          <label for="start">Inicio <input id="start" type="number" min="0" max="0" step="0.01" value="0" disabled> s</label>
+        </div>
+        <button id="export" type="button" disabled>Exportar MP4</button>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <details id="details" hidden>
+      <summary>Detalle técnico</summary>
+      <pre id="error-detail"></pre>
+    </details>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

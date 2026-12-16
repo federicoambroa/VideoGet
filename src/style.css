@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+  font: 15px/1.4 "Segoe UI", system-ui, sans-serif;
+  color: #f0f1f6;
+  background: #101118;
+  --muted: #a5a8b8;
+  --border: #343645;
+  --panel: #191b25;
+  --accent: #51e4bc;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.workspace { width: min(920px, calc(100% - 64px)); margin: 26px auto 16px; }
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--accent); color: #101a18; font-size: 18px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 27px; letter-spacing: -.04em; }
+form > label { display: inline-block; margin-bottom: 8px; font-weight: 650; }
+.link-row { display: flex; gap: 10px; }
+input, button { font: inherit; }
+input[type="url"], input[type="number"] { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); color: inherit; padding: 10px 12px; }
+input[type="url"] { flex: 1; min-width: 0; }
+input[type="number"] { width: 89px; padding: 7px; }
+button { border: 1px solid transparent; border-radius: 8px; padding: 10px 17px; color: #0c271e; background: var(--accent); font-weight: 700; white-space: nowrap; cursor: pointer; }
+button:hover:not(:disabled) { filter: brightness(1.12); }
+button:disabled, input:disabled { opacity: .48; cursor: default; }
+button.secondary { background: #242633; border-color: #3c3e50; color: #f0f1f6; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.platforms, .scale { color: var(--muted); font-size: 13px; }
+.platforms { margin-top: 7px; }
+progress { width: 100%; height: 5px; accent-color: var(--accent); display: block; margin-top: 8px; }
+.editor { background: var(--panel); border: 1px solid #2b2d3a; border-radius: 15px; padding: 17px; margin-top: 18px; }
+.section-header, .clip-info, .scale, .actions, .preview-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.section-header { margin-bottom: 12px; }
+.section-header h2 { font-size: 19px; }
+.section-header span { color: var(--accent); font-variant-numeric: tabular-nums; font-size: 13px; }
+.player { overflow: hidden; height: clamp(180px, 37vh, 390px); border: 1px solid #282a3c; border-radius: 9px; background: #0d0e14; display: grid; place-items: center; }
+video { width: 100%; height: 100%; object-fit: contain; }
+.empty { color: var(--muted); text-align: center; }
+.empty-mark { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #414556; border-radius: 50%; color: var(--accent); font-size: 30px; margin: 0 auto 11px; }
+.clip-info { min-height: 21px; margin: 12px 0 4px; }
+.clip-info h3 { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#timecodes { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: auto; }
+.timeline { position: relative; height: 27px; display: flex; align-items: center; }
+.track { position: absolute; left: 7px; right: 7px; height: 8px; background: #393c4e; border-radius: 5px; pointer-events: none; }
+.track div { position: absolute; height: 100%; border-radius: 4px; background: var(--accent); opacity: .75; }
+.timeline input { appearance: none; background: transparent; margin: 0; width: 100%; height: 24px; z-index: 1; cursor: ew-resize; }
+.timeline input:disabled { cursor: default; }
+.timeline input::-webkit-slider-thumb { appearance: none; width: 14px; height: 17px; border: 2px solid #243b36; border-radius: 5px; background: #c0f9e9; }
+.scale { font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.audio-controls { display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--border); padding: 10px 0 13px; }
+.audio-controls label { white-space: nowrap; font-size: 13px; color: var(--muted); }
+.audio-controls input { accent-color: var(--accent); }
+.audio-controls output { display: inline-block; min-width: 47px; text-align: right; color: #f0f1f6; font-variant-numeric: tabular-nums; }
+.audio-controls .saturation { display: flex; align-items: center; gap: 5px; }
+.preview-actions label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.status { min-height: 21px; margin-top: 8px; color: var(--muted); overflow-wrap: anywhere; }
+.status.error { color: #ffb8a4; }
+details { color: var(--muted); font-size: 13px; }
+details pre { white-space: pre-wrap; overflow-wrap: anywhere; }

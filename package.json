@@ -1,0 +1,29 @@
+{
+  "name": "videoget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Editor de clips de video de cinco segundos",
+  "author": "VideoGet",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "fetch:win": "node scripts/fetch-windows.mjs",
+    "build:win": "npm run fetch:win && electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "42.4.0",
+    "electron-builder": "26.8.1"
+  },
+  "build": {
+    "appId": "uy.videoget.desktop",
+    "productName": "VideoGet",
+    "files": ["src/**", "package.json"],
+    "extraResources": [{ "from": "resources/win-x64", "to": "bin" }],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": "portable",
+      "artifactName": "VideoGet-Windows-x64.exe"
+    }
+  }
+}
