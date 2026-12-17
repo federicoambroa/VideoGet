@@ -28,6 +28,15 @@ test('selecciona cinco segundos y limita el recorte al final del video', () => {
   assert.throws(() => selection(12, NaN));
 });
 
+test('rechaza volúmenes fuera del rango de 0 % a 4000 %', () => {
+  for (const volume of [-1, 4001, 100.5, NaN, Infinity, '4000']) {
+    assert.throws(
+      () => exportClip('ffmpeg', 'source.mp4', 'clip.mp4', 8, 0, { volume, saturate: false }),
+      /Elegí un volumen entre 0 % y 4000 %/
+    );
+  }
+});
+
 const binaryDir = process.env.VIDEOGET_TEST_BIN_DIR;
 const ext = process.platform === 'win32' ? '.exe' : '';
 const ffmpeg = binaryDir ? join(binaryDir, 'ffmpeg' + ext) : 'ffmpeg';
@@ -37,6 +46,13 @@ try {
   for (const tool of [ffmpeg, ffprobe]) execFileSync(tool, ['-version'], { stdio: 'ignore' });
 } catch {
   mediaAvailable = false;
+}
+
+function rms(file) {
+  const pcm = execFileSync(ffmpeg, ['-v', 'error', '-i', file, '-ss', '0.2', '-t', '0.5', '-vn', '-f', 'f32le', '-']);
+  let sumOfSquares = 0;
+  for (let offset = 0; offset < pcm.length; offset += 4) sumOfSquares += pcm.readFloatLE(offset) ** 2;
+  return Math.sqrt(sumOfSquares / (pcm.length / 4));
 }
 
 test('exporta cinco segundos desde el punto elegido con video H.264 y audio AAC', {
@@ -66,17 +82,37 @@ test('exporta cinco segundos desde el punto elegido con video H.264 y audio AAC'
     const saturated = join(work, 'clip-saturated.mp4');
     await exportClip(ffmpeg, source, amplified, 8, 3, { volume: 400, saturate: false });
     await exportClip(ffmpeg, source, saturated, 8, 3, { volume: 400, saturate: true });
-    function rms(file) {
-      const pcm = execFileSync(ffmpeg, ['-v', 'error', '-i', file, '-ss', '0.2', '-t', '0.5', '-vn', '-f', 'f32le', '-']);
-      let sumOfSquares = 0;
-      for (let offset = 0; offset < pcm.length; offset += 4) sumOfSquares += pcm.readFloatLE(offset) ** 2;
-      return Math.sqrt(sumOfSquares / (pcm.length / 4));
-    }
     const originalLevel = rms(output);
     const amplifiedLevel = rms(amplified);
     const saturatedLevel = rms(saturated);
     assert.ok(amplifiedLevel > originalLevel * 3.5, 'El control de volumen amplifica el audio');
     assert.ok(saturatedLevel < amplifiedLevel * 0.98 && saturatedLevel > originalLevel * 3, `La saturación comprime la señal amplificada (${saturatedLevel} frente a ${amplifiedLevel})`);
+  } finally {
+    await rm(work, { recursive: true, force: true });
+  }
+});
+
+test('exporta con volumen de 4000 % con y sin saturación', {
+  skip: !mediaAvailable && 'Requiere ffmpeg y ffprobe'
+}, async () => {
+  const work = await mkdtemp(join(tmpdir(), 'videoget-volume-test-'));
+  try {
+    const source = join(work, 'quiet-source.mp4');
+    const original = join(work, 'clip-original.mp4');
+    execFileSync(ffmpeg, [
+      '-v', 'error', '-f', 'lavfi', '-i', 'color=red:s=160x100:r=30:d=6',
+      '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000:duration=6,volume=0.01',
+      '-c:v', 'libx264', '-c:a', 'aac', source
+    ]);
+    await exportClip(ffmpeg, source, original, 6, 0);
+    const originalLevel = rms(original);
+    assert.ok(originalLevel > 0, 'El video de prueba tiene audio');
+    for (const saturate of [false, true]) {
+      const output = join(work, 'clip-4000-' + saturate + '.mp4');
+      await exportClip(ffmpeg, source, output, 6, 0, { volume: 4000, saturate });
+      const amplification = rms(output) / originalLevel;
+      assert.ok(amplification > 38 && amplification < 42, `4000 % amplifica el audio 40 veces (saturación: ${saturate}, ganancia: ${amplification})`);
+    }
   } finally {
     await rm(work, { recursive: true, force: true });
   }

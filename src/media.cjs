@@ -131,8 +131,8 @@ function selection(duration, requestedStart) {
 
 function exportClip(ffmpeg, input, output, duration, requestedStart, audio = { volume: 100, saturate: false }) {
   const { start, length } = selection(duration, requestedStart);
-  if (!Number.isInteger(audio?.volume) || audio.volume < 0 || audio.volume > 400 || typeof audio.saturate !== 'boolean') {
-    throw new Error('Elegí un volumen entre 0 % y 400 %.');
+  if (!Number.isInteger(audio?.volume) || audio.volume < 0 || audio.volume > 4000 || typeof audio.saturate !== 'boolean') {
+    throw new Error('Elegí un volumen entre 0 % y 4000 %.');
   }
   const filters = [`volume=${audio.volume / 100}`];
   if (audio.saturate) filters.push('asoftclip=type=tanh');

@@ -54,9 +54,27 @@
         <span>00:00,00</span>
         <span id="total">00:00,00</span>
       </div>
+      <div class="nudge-controls" role="group" aria-label="Mover la selección del recorte">
+        <span class="nudge-label">Mover recorte</span>
+        <div class="nudge-step">
+          <button type="button" class="secondary" data-nudge="-1" title="-1 segundo" aria-label="Retroceder el recorte 1 segundo" disabled>←</button>
+          <span aria-hidden="true">1 s</span>
+          <button type="button" class="secondary" data-nudge="1" title="+1 segundo" aria-label="Adelantar el recorte 1 segundo" disabled>→</button>
+        </div>
+        <div class="nudge-step">
+          <button type="button" class="secondary" data-nudge="-0.5" title="-0,5 segundos" aria-label="Retroceder el recorte 0,5 segundos" disabled>←</button>
+          <span aria-hidden="true">0,5 s</span>
+          <button type="button" class="secondary" data-nudge="0.5" title="+0,5 segundos" aria-label="Adelantar el recorte 0,5 segundos" disabled>→</button>
+        </div>
+        <div class="nudge-step">
+          <button type="button" class="secondary" data-nudge="-0.1" title="-0,1 segundos" aria-label="Retroceder el recorte 0,1 segundos" disabled>←</button>
+          <span aria-hidden="true">0,1 s</span>
+          <button type="button" class="secondary" data-nudge="0.1" title="+0,1 segundos" aria-label="Adelantar el recorte 0,1 segundos" disabled>→</button>
+        </div>
+      </div>
       <div class="audio-controls">
         <label for="volume">Volumen <output id="volume-label" for="volume">100 %</output></label>
-        <input id="volume" type="range" min="0" max="400" step="1" value="100" disabled>
+        <input id="volume" type="range" min="0" max="4000" step="1" value="100" disabled>
         <label class="saturation"><input id="saturate" type="checkbox" disabled> Saturar audio</label>
       </div>
       <div class="actions">

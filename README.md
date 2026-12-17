@@ -12,7 +12,7 @@ Es portable. Abrí el archivo directamente, sin instalar Node ni dependencias.
 
 ## Uso en Windows
 
-Abrí el ejecutable portable, pegá el enlace directo del video y elegí **Descargar**. Hacé clic sobre el video para reproducirlo y volvé a hacer clic para pausarlo. Mové el inicio con el control de la línea de tiempo o escribilo en segundos. Podés bajar o subir el volumen entre 0 % y 400 % y activar **Saturar audio** para agregar distorsión suave. **Reproducir recorte** te deja revisar solo la selección con el audio ajustado. **Exportar MP4** abre el diálogo para guardar el archivo.
+Abrí el ejecutable portable, pegá el enlace directo del video y elegí **Descargar**. Hacé clic sobre el video para reproducirlo y volvé a hacer clic para pausarlo. Mové el inicio con el control de la línea de tiempo o escribilo en segundos. Las flechas de **Mover recorte** desplazan la selección hacia atrás o adelante en pasos de 1, 0,5 y 0,1 segundos; al pasar el mouse indican cuánto se mueve. Podés bajar o subir el volumen entre 0 % y 4000 % y activar **Saturar audio** para agregar distorsión suave. **Reproducir recorte** te deja revisar solo la selección con el audio ajustado. **Exportar MP4** abre el diálogo para guardar el archivo.
 
 La selección dura cinco segundos. Cuando el original dura menos, se guarda entero. El MP4 lleva video H.264 y audio AAC. Los enlaces privados, los que requieren iniciar sesión y los videos sin audio pueden dar error. VideoGet guarda la vista previa en su carpeta de trabajo y limpia los archivos temporales al volver a iniciar. Usá enlaces de contenido que tengas permiso para descargar.
 

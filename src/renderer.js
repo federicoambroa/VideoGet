@@ -10,6 +10,7 @@ const empty = document.querySelector('#empty');
 const title = document.querySelector('#video-title');
 const range = document.querySelector('#range');
 const startField = document.querySelector('#start');
+const nudgeButtons = document.querySelectorAll('[data-nudge]');
 const selected = document.querySelector('#selection');
 const timecodes = document.querySelector('#timecodes');
 const total = document.querySelector('#total');
@@ -58,7 +59,11 @@ function controls() {
   download.disabled = busy;
   link.disabled = busy;
   const locked = busy || !clip || video.readyState < 1 || !!video.error;
-  range.disabled = startField.disabled = locked || maxStart() <= 0;
+  const selectionLocked = locked || maxStart() <= 0;
+  range.disabled = startField.disabled = selectionLocked;
+  for (const button of nudgeButtons) {
+    button.disabled = selectionLocked || (Number(button.dataset.nudge) < 0 ? start <= 0 : start >= maxStart());
+  }
   play.disabled = exportButton.disabled = videoToggle.disabled = locked;
   volume.disabled = saturate.disabled = locked;
 }
@@ -128,6 +133,11 @@ function setStart(value) {
   selected.style.width = widthPercent + '%';
   timecodes.textContent = timecode(start) + ' → ' + timecode(start + clipLength());
   if (video.readyState >= 1) video.currentTime = start;
+  controls();
+}
+
+function moveStart(delta) {
+  setStart(Number((start + delta).toFixed(6)));
 }
 
 form.addEventListener('submit', async (event) => {
@@ -183,11 +193,14 @@ cancel.addEventListener('click', () => {
   void window.videoget.cancel();
 });
 range.addEventListener('input', () => setStart(range.valueAsNumber));
+for (const button of nudgeButtons) {
+  button.addEventListener('click', () => moveStart(Number(button.dataset.nudge)));
+}
 range.addEventListener('keydown', (event) => {
   const delta = { ArrowLeft: -0.1, ArrowDown: -0.1, ArrowRight: 0.1, ArrowUp: 0.1 }[event.key];
   if (delta === undefined) return;
   event.preventDefault();
-  setStart(start + delta);
+  moveStart(delta);
 });
 startField.addEventListener('change', () => setStart(Number.isFinite(startField.valueAsNumber) ? startField.valueAsNumber : start));
 volume.addEventListener('input', updateAudio);

@@ -53,11 +53,17 @@ video { width: 100%; height: 100%; object-fit: contain; }
 .timeline input:disabled { cursor: default; }
 .timeline input::-webkit-slider-thumb { appearance: none; width: 14px; height: 17px; border: 2px solid #243b36; border-radius: 5px; background: #c0f9e9; }
 .scale { font-variant-numeric: tabular-nums; margin-bottom: 12px; }
-.audio-controls { display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--border); padding: 10px 0 13px; }
+.nudge-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+.nudge-label { color: var(--muted); font-size: 13px; }
+.nudge-step { display: flex; align-items: center; gap: 6px; }
+.nudge-step span { min-width: 36px; color: var(--muted); text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.nudge-step button { width: 34px; height: 32px; padding: 0; font-size: 20px; line-height: 1; }
+.audio-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 14px; border-top: 1px solid var(--border); padding: 10px 0 13px; }
 .audio-controls label { white-space: nowrap; font-size: 13px; color: var(--muted); }
 .audio-controls input { accent-color: var(--accent); }
+.audio-controls > input[type="range"] { grid-column: 1 / -1; grid-row: 2; width: 100%; height: 24px; margin: 0; min-width: 0; }
 .audio-controls output { display: inline-block; min-width: 47px; text-align: right; color: #f0f1f6; font-variant-numeric: tabular-nums; }
-.audio-controls .saturation { display: flex; align-items: center; gap: 5px; }
+.audio-controls .saturation { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 5px; }
 .preview-actions label { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .status { min-height: 21px; margin-top: 8px; color: var(--muted); overflow-wrap: anywhere; }
 .status.error { color: #ffb8a4; }

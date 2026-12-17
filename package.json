@@ -1,6 +1,6 @@
 {
   "name": "videoget",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Editor de clips de video de cinco segundos",
   "author": "VideoGet",
@@ -19,10 +19,19 @@
   "build": {
     "appId": "uy.videoget.desktop",
     "productName": "VideoGet",
-    "files": ["src/**", "package.json"],
+    "files": [
+      "src/**",
+      "package.json"
+    ],
     "extraResources": [
-      { "from": "resources/win-x64", "to": "bin" },
-      { "from": "LICENSE", "to": "LICENSE.txt" }
+      {
+        "from": "resources/win-x64",
+        "to": "bin"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
+      }
     ],
     "win": {
       "signAndEditExecutable": false,
