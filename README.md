@@ -4,7 +4,7 @@ App de escritorio para descargar videos públicos de TikTok, Instagram, YouTube 
 
 ## Descargas
 
-[**VideoGet-0.1.1-Windows-x64.exe**](https://github.com/federicoambroa/VideoGet/releases/download/v0.1.1/VideoGet-0.1.1-Windows-x64.exe) · Windows x64 · 274 MiB
+[**VideoGet-0.1.2-Windows-x64.exe**](https://github.com/federicoambroa/VideoGet/releases/download/v0.1.2/VideoGet-0.1.2-Windows-x64.exe) · Windows x64 · 226 MiB
 
 Es portable. Abrí el archivo directamente, sin instalar Node ni dependencias.
 
