@@ -2,6 +2,14 @@
 
 App de escritorio para descargar videos públicos de TikTok, Instagram, YouTube y X/Twitter y guardar un recorte con audio en MP4.
 
+## Descargas
+
+[**VideoGet-0.1.1-Windows-x64.exe**](https://github.com/federicoambroa/VideoGet/releases/download/v0.1.1/VideoGet-0.1.1-Windows-x64.exe) · Windows x64 · 274 MiB
+
+Es portable. Abrí el archivo directamente, sin instalar Node ni dependencias.
+
+[Todas las versiones en GitHub Releases](https://github.com/federicoambroa/VideoGet/releases)
+
 ## Uso en Windows
 
 Abrí el ejecutable portable, pegá el enlace directo del video y elegí **Descargar**. Hacé clic sobre el video para reproducirlo y volvé a hacer clic para pausarlo. Mové el inicio con el control de la línea de tiempo o escribilo en segundos. Podés bajar o subir el volumen entre 0 % y 400 % y activar **Saturar audio** para agregar distorsión suave. **Reproducir recorte** te deja revisar solo la selección con el audio ajustado. **Exportar MP4** abre el diálogo para guardar el archivo.
